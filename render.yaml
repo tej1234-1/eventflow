@@ -1,0 +1,43 @@
+# EventFlow only. Does not declare or manage any existing project.
+services:
+  - type: web
+    name: eventflow-tej
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: 'off'
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: cloud
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: ALLOWED_ORIGINS
+        value: ""
+      - key: DATABASE_SCHEMA
+        value: eventflow
+      - key: DATABASE_URL
+        sync: false
+      - key: WORKER_ENABLED
+        value: "true"
+      - key: MAX_WORKSPACES
+        value: "25"
+      - key: MAX_WORKFLOWS
+        value: "10"
+      - key: DAILY_RUN_LIMIT
+        value: "20"
+      - key: GLOBAL_DAILY_RUN_LIMIT
+        value: "60"
+      - key: MAX_EVENT_BYTES
+        value: "8192"
+      - key: MAX_GRAPH_BYTES
+        value: "16384"
+      - key: MAX_BODY_BYTES
+        value: "32768"
+      - key: RUN_RETENTION_DAYS
+        value: "7"
+      - key: WORKER_POLL_SECONDS
+        value: "2"
