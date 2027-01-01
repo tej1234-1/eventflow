@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /health
+Disallow: /docs
+Disallow: /openapi.json
+
+Sitemap: https://eventflow-tej.onrender.com/sitemap.xml
